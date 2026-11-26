@@ -1,33 +1,30 @@
 
 //book constructor
 
-function myBook(title,author,pages, read=false){
+class book {
+    constructor(title,author,pages, read=false){
     this.title = title;
     this.author = author;
     this.pages = pages;
-    const id = crypto.randomUUID();
-    
-
-    //methods
-
+    this.id = crypto.randomUUID();
     this.read = read;
-    this.info = function(){
+    }    
+
+    info(){
        return `${this.title}, by ${this.author},  ${this.pages} pages.`;
+    }
+    toggleRead(){
+        this.read = !this.read;
     }
 }
 
-
-myBook.prototype.toggleRead = function(){
-    this.read = !this.read;
-
-};
 //add to LIbrary function
 
 
 
 function addBookToLibrary(title,author,pages,read){
 
-    const newBook = new myBook(title,author,pages,read);
+    const newBook = new book(title,author,pages,read);
 
     myLibrary.push(newBook); //Push ID and Object together.
     
